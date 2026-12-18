@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Document metadata and responsive viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2P Compliance &amp; Business Banking Hub | Isaiah Builds Online</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS for brand tokens, sliders, and tab transitions -->
+  <style>
+    :root {
+      --navy-bg: #000435;
+      --navy-card: #060a47;
+      --navy-light: #000080;
+      --brand-orange: #D96B2C;
+      --brand-orange-hover: #bf5a22;
+      --slate-muted: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--navy-bg);
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Brand Utility Classes */
+    .bg-navy { background-color: var(--navy-bg); }
+    .bg-navy-card { background-color: var(--navy-card); }
+    .bg-brand-orange { background-color: var(--brand-orange); }
+    .bg-brand-orange:hover { background-color: var(--brand-orange-hover); }
+    .text-brand-orange { color: var(--brand-orange); }
+    .text-slate-muted { color: var(--slate-muted); }
+
+    /* Custom Range Slider */
+    input[type="range"].brand-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"].brand-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--brand-orange);
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(217, 107, 44, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].brand-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].brand-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--brand-orange);
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(217, 107, 44, 0.55);
+    }
+
+    /* Smooth Tab Fade-In */
+    .tab-panel {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hide scrollbar for horizontal mobile nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="border-b border-white/10 bg-[#000435]/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-lg" style="background-color: #D96B2C;">
+          <!-- Shield Check SVG Icon -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background-color: rgba(217, 107, 44, 0.2); color: #D96B2C;">
+            Isaiah Builds Online
+          </span>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight mt-0.5">
+            P2P Compliance &amp; Business Banking Hub
+          </h1>
+          <p class="text-xs sm:text-sm font-medium text-slate-muted">
+            Build Online. Market Smarter. Avoid the Hype.
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Readiness Score Pill -->
+      <div class="flex items-center gap-3 self-start md:self-center">
+        <div class="px-3.5 py-2 rounded-xl bg-navy-card border border-white/10 text-xs flex items-center gap-2">
+          <span id="scoreDot" class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+          <span class="text-slate-muted">Readiness Score:</span>
+          <span id="headerScoreBadge" class="font-bold text-brand-orange">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Tab Navigation -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <nav class="flex gap-2 overflow-x-auto pb-3 no-scrollbar" aria-label="Primary Tabs">
+        <button type="button" data-tab="overview" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition text-white" style="background-color: #D96B2C;">
+          1. Overview &amp; Risks
+        </button>
+        <button type="button" data-tab="directory" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-card text-slate-muted border border-white/10 hover:text-white">
+          2. Banking &amp; Processors
+        </button>
+        <button type="button" data-tab="calculator" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-card text-slate-muted border border-white/10 hover:text-white">
+          3. Commission Calculator
+        </button>
+        <button type="button" data-tab="checklist" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-card text-slate-muted border border-white/10 hover:text-white">
+          4. Compliance Checklist
+        </button>
+        <button type="button" data-tab="training" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-card text-slate-muted border border-white/10 hover:text-white">
+          5. Training &amp; Guides
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- TAB 1: OVERVIEW & RISKS -->
+    <section id="tab-overview" data-panel="overview" class="tab-panel space-y-8">
+      <!-- Hero Callout Card -->
+      <div class="rounded-2xl border border-white/10 p-6 sm:p-8 shadow-xl" style="background: linear-gradient(135deg, rgba(0,0,128,0.55) 0%, #060a47 60%, #060a47 100%);">
+        <div class="max-w-3xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3" style="background-color: rgba(217, 107, 44, 0.2); color: #D96B2C;">
+            Radical Transparency Blueprint
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Why You Must Stop Running P2P Programs on Personal Payment Apps
+          </h2>
+          <p class="mt-3 text-slate-muted text-sm sm:text-base leading-relaxed">
+            Most peer-to-peer (P2P) direct-pay programs get shut down because they run business volume through personal Cash App, Venmo, or Zelle accounts. That violates payment-app Terms of Service, triggers sudden account freezes, mixes personal money with business income, and creates serious tax and FTC compliance blind spots. Switching to a verified <strong class="text-white">business banking &amp; processor setup</strong> protects your income, your reputation, and your customers.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="button" data-jump="directory" class="px-5 py-3 rounded-xl bg-brand-orange text-white font-semibold text-sm transition cursor-pointer">
+              Explore Verified Business Accounts
+            </button>
+            <button type="button" data-jump="checklist" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/10 transition cursor-pointer">
+              Run Your Compliance Audit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Comparison Grid -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-navy-card border border-red-500/30 p-6">
+          <h3 class="text-lg font-bold text-red-400 mb-3">Personal P2P Apps — High Risk</h3>
+          <ul class="space-y-2.5 text-sm text-slate-muted">
+            <li>• Violates personal-use Terms of Service</li>
+            <li>• Sudden account freezes &amp; held funds</li>
+            <li>• No proper business invoicing or refund workflow</li>
+            <li>• Messy bookkeeping and 1099/tax reporting risks</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-navy-card border border-emerald-500/30 p-6">
+          <h3 class="text-lg font-bold text-emerald-400 mb-3">Verified Business Setup — Compliant</h3>
+          <ul class="space-y-2.5 text-sm text-slate-muted">
+            <li>• Dedicated business checking (EIN-friendly)</li>
+            <li>• Official receipts, checkout pages &amp; chargeback protection</li>
+            <li>• Clear audit trail for IRS Schedule C &amp; deductions</li>
+            <li>• Transparent disclosures with zero hype claims</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BANKING & PROCESSORS -->
+    <section id="tab-directory" data-panel="directory" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Verified Business Banking &amp; Processors</h2>
+        <p class="text-sm text-slate-muted mt-1">Solo-proprietor-friendly tools for separating business revenue from personal accounts.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Card 1 -->
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Business Checking</span>
+            <h3 class="text-lg font-bold text-white mt-1">Novo / Found / Bluevine</h3>
+            <p class="text-sm text-slate-muted mt-2 leading-relaxed">
+              Online business checking built for sole proprietors and creators. Keeps revenue, expenses, and tax reserves cleanly separated from personal banking.
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-semibold text-emerald-400">Best for: Dedicated EIN banking</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Payment Processors</span>
+            <h3 class="text-lg font-bold text-white mt-1">Square &amp; Stripe</h3>
+            <p class="text-sm text-slate-muted mt-2 leading-relaxed">
+              Accept card payments cleanly with automated receipts, itemized invoices, refund controls, and clear fee reporting for tax time.
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-semibold text-emerald-400">Best for: Direct digital sales</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Digital Storefronts</span>
+            <h3 class="text-lg font-bold text-white mt-1">Beacons, Whop &amp; Gumroad</h3>
+            <p class="text-sm text-slate-muted mt-2 leading-relaxed">
+              Host guides, checklists, and audit resources on established platforms that handle checkout delivery and customer records automatically.
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-semibold text-emerald-400">Best for: Guides &amp; memberships</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMMISSION CALCULATOR -->
+    <section id="tab-calculator" data-panel="calculator" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Commission &amp; Fee Calculator</h2>
+        <p class="text-sm text-slate-muted mt-1">Estimate your real net take-home after payment processing fees and suggested tax reserve.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Inputs -->
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6 space-y-5">
+          <div>
+            <label for="salePrice" class="block text-sm font-semibold text-white mb-1.5">Sale / Commission Amount ($)</label>
+            <input id="salePrice" type="number" min="0" step="1" value="100" class="w-full px-4 py-2.5 rounded-xl bg-navy border border-white/15 text-white focus:outline-none focus:border-[#D96B2C]" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="feeRate" class="font-semibold text-white">Processing Fee (%)</label>
+              <span id="feeRateLabel" class="text-brand-orange font-bold">2.9%</span>
+            </div>
+            <input id="feeRate" type="range" min="0" max="10" step="0.1" value="2.9" class="brand-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="taxReserve" class="font-semibold text-white">Tax Reserve (%)</label>
+              <span id="taxReserveLabel" class="text-brand-orange font-bold">25%</span>
+            </div>
+            <input id="taxReserve" type="range" min="0" max="40" step="1" value="25" class="brand-slider" />
+          </div>
+
+          <div>
+            <label for="fixedFee" class="block text-sm font-semibold text-white mb-1.5">Fixed Fee per Transaction ($)</label>
+            <input id="fixedFee" type="number" min="0" step="0.01" value="0.30" class="w-full px-4 py-2.5 rounded-xl bg-navy border border-white/15 text-white focus:outline-none focus:border-[#D96B2C]" />
+          </div>
+        </div>
+
+        <!-- Live Outputs -->
+        <div class="rounded-2xl bg-navy-card border p-6 flex flex-col justify-center space-y-4" style="border-color: rgba(217, 107, 44, 0.45);">
+          <div class="flex justify-between text-sm border-b border-white/10 pb-2.5">
+            <span class="text-slate-muted">Gross Amount</span>
+            <span id="outGross" class="font-bold text-white">$100.00</span>
+          </div>
+          <div class="flex justify-between text-sm border-b border-white/10 pb-2.5">
+            <span class="text-slate-muted">Processor Fees</span>
+            <span id="outFees" class="font-bold text-red-400">-$3.20</span>
+          </div>
+          <div class="flex justify-between text-sm border-b border-white/10 pb-2.5">
+            <span class="text-slate-muted">Suggested Tax Reserve</span>
+            <span id="outTax" class="font-bold text-amber-300">-$24.20</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-2">
+            <span class="text-base font-bold text-white">Net Spendable Profit</span>
+            <span id="outNet" class="text-3xl font-extrabold text-emerald-400">$72.60</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMPLIANCE CHECKLIST -->
+    <section id="tab-checklist" data-panel="checklist" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">10-Point P2P &amp; FTC Compliance Checklist</h2>
+          <p class="text-sm text-slate-muted mt-1">Progress saves automatically in your browser (with safe in-memory fallback).</p>
+        </div>
+        <button type="button" id="resetChecklistBtn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-white transition self-start cursor-pointer">
+          Reset Checklist
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3 rounded-full bg-navy-card border border-white/10 overflow-hidden">
+        <div id="progressBar" class="h-full transition-all duration-300" style="width: 0%; background-color: #D96B2C;"></div>
+      </div>
+
+      <!-- Checklist Container -->
+      <div id="checklistItems" class="grid md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 5: TRAINING & GUIDES -->
+    <section id="tab-training" data-panel="training" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Training &amp; Due-Diligence Guides</h2>
+        <p class="text-sm text-slate-muted mt-1">Core principles behind Isaiah Builds Online.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6">
+          <h3 class="text-base font-bold text-white">1. Check Before You Promote</h3>
+          <p class="text-sm text-slate-muted mt-2 leading-relaxed">
+            Review domain age, ownership transparency, Terms of Service, refund rules, and regulatory filings before sharing any program.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6">
+          <h3 class="text-base font-bold text-white">2. Zero Unverified Income Claims</h3>
+          <p class="text-sm text-slate-muted mt-2 leading-relaxed">
+            Always include clear affiliate disclosures and avoid promising guaranteed results, passive riches, or lifestyle hype.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-navy-card border border-white/10 p-6">
+          <h3 class="text-base font-bold text-white">3. Keep Clean Records</h3>
+          <p class="text-sm text-slate-muted mt-2 leading-relaxed">
+            Track every payout, fee, refund, and software expense inside a separate business account so tax season stays predictable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-muted px-4">
+    <p>&copy; <span id="yearNow"></span> Isaiah Builds Online — Educational resource only; not legal, tax, or financial advice.</p>
+  </footer>
+
+  <!-- SINGLE SCOPED SCRIPT (No inline onclick, safe IIFE, guarded localStorage) -->
+  <script>
+    (() => {
+      // Storage keys and in-memory fallback for sandboxed environments
+      const STORAGE_TAB_KEY = 'ibo_active_tab_v2';
+      const STORAGE_CHECK_KEY = 'ibo_checklist_v2';
+      const memoryStore = {};
+
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          memoryStore[key] = String(value);
+        }
+      }
+
+      // 10-point compliance checklist items
+      const checklistData = [
+        'Separate business checking account (not personal bank)',
+        'Business payment processor (Stripe / Square) instead of personal P2P',
+        'Clear Terms of Service & written refund policy published',
+        'FTC affiliate & material connection disclosures visible',
+        'Zero unsubstantiated income or lifestyle claims',
+        'Real product/service value independent of recruiting',
+        'Automated receipts and transaction records enabled',
+        'Tax reserve percentage set aside per payout',
+        'Business email/domain identity configured',
+        'Independent OSINT check completed (domain, owner, complaints)'
+      ];
+
+      // DOM References
+      const tabButtons = Array.from(document.querySelectorAll('.nav-tab[data-tab]'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel[data-panel]'));
+      const checklistContainer = document.getElementById('checklistItems');
+      const headerScoreBadge = document.getElementById('headerScoreBadge');
+      const progressBar = document.getElementById('progressBar');
+      const scoreDot = document.getElementById('scoreDot');
+      const resetBtn = document.getElementById('resetChecklistBtn');
+
+      // Calculator Elements
+      const salePriceEl = document.getElementById('salePrice');
+      const feeRateEl = document.getElementById('feeRate');
+      const taxReserveEl = document.getElementById('taxReserve');
+      const fixedFeeEl = document.getElementById('fixedFee');
+      const feeRateLabel = document.getElementById('feeRateLabel');
+      const taxReserveLabel = document.getElementById('taxReserveLabel');
+      const outGross = document.getElementById('outGross');
+      const outFees = document.getElementById('outFees');
+      const outTax = document.getElementById('outTax');
+      const outNet = document.getElementById('outNet');
+
+      // Tab Switching
+      function switchTab(tabId) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.style.backgroundColor = isActive ? '#D96B2C' : '#060a47';
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('text-slate-muted', !isActive);
+          btn.classList.toggle('border', !isActive);
+          btn.classList.toggle('border-white/10', !isActive);
+        });
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.dataset.panel !== tabId);
+        });
+
+        safeSet(STORAGE_TAB_KEY, tabId);
+      }
+
+      // Event Delegation for Tab Buttons and Jump Buttons
+      document.addEventListener('click', (event) => {
+        const tabBtn = event.target.closest('[data-tab]');
+        if (tabBtn) {
+          event.preventDefault();
+          switchTab(tabBtn.dataset.tab);
+          return;
+        }
+
+        const jumpBtn = event.target.closest('[data-jump]');
+        if (jumpBtn) {
+          event.preventDefault();
+          switchTab(jumpBtn.dataset.jump);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      // Checklist State
+      let savedChecks = {};
+      try {
+        const raw = safeGet(STORAGE_CHECK_KEY);
+        savedChecks = raw ? (JSON.parse(raw) || {}) : {};
+      } catch (err) {
+        savedChecks = {};
+      }
+
+      function updateScore() {
+        const total = checklistData.length;
+        const done = checklistData.filter((_, idx) => Boolean(savedChecks[idx])).length;
+        const pct = Math.round((done / total) * 100);
+
+        if (headerScoreBadge) {
+          headerScoreBadge.textContent = pct + '%';
+        }
+        if (progressBar) {
+          progressBar.style.width = pct + '%';
+        }
+        if (scoreDot) {
+          scoreDot.className = 'w-2.5 h-2.5 rounded-full ' + (
+            pct >= 80 ? 'bg-emerald-400' : pct >= 40 ? 'bg-amber-400' : 'bg-red-400'
+          );
+        }
+      }
+
+      function renderChecklist() {
+        if (!checklistContainer) return;
+        checklistContainer.innerHTML = '';
+
+        checklistData.forEach((label, idx) => {
+          const isChecked = Boolean(savedChecks[idx]);
+          const row = document.createElement('label');
+          row.className = 'flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition ' + (
+            isChecked
+              ? 'bg-emerald-500/10 border-emerald-500/40'
+              : 'bg-navy-card border-white/10 hover:border-white/25'
+          );
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = isChecked;
+          checkbox.className = 'mt-1 w-4 h-4 shrink-0 cursor-pointer';
+          checkbox.style.accentColor = '#D96B2C';
+          checkbox.addEventListener('change', () => {
+            savedChecks[idx] = checkbox.checked;
+            safeSet(STORAGE_CHECK_KEY, JSON.stringify(savedChecks));
+            renderChecklist();
+            updateScore();
+          });
+
+          const text = document.createElement('span');
+          text.className = 'text-sm ' + (isChecked ? 'text-white line-through opacity-80' : 'text-slate-muted');
+          text.textContent = label;
+
+          row.appendChild(checkbox);
+          row.appendChild(text);
+          checklistContainer.appendChild(row);
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          savedChecks = {};
+          safeSet(STORAGE_CHECK_KEY, '{}');
+          renderChecklist();
+          updateScore();
+        });
+      }
+
+      // Real-Time Commission Calculator
+      function formatCurrency(amount) {
+        return '$' + amount.toFixed(2);
+      }
+
+      function recalculate() {
+        const gross = Math.max(0, parseFloat(salePriceEl ? salePriceEl.value : '0') || 0);
+        const rate = parseFloat(feeRateEl ? feeRateEl.value : '0') || 0;
+        const taxPct = parseFloat(taxReserveEl ? taxReserveEl.value : '0') || 0;
+        const fixed = Math.max(0, parseFloat(fixedFeeEl ? fixedFeeEl.value : '0') || 0);
+
+        const fees = gross * (rate / 100) + (gross > 0 ? fixed : 0);
+        const afterFees = Math.max(0, gross - fees);
+        const tax = afterFees * (taxPct / 100);
+        const net = Math.max(0, afterFees - tax);
+
+        if (feeRateLabel) feeRateLabel.textContent = rate.toFixed(1) + '%';
+        if (taxReserveLabel) taxReserveLabel.textContent = Math.round(taxPct) + '%';
+        if (outGross) outGross.textContent = formatCurrency(gross);
+        if (outFees) outFees.textContent = '-' + formatCurrency(fees);
+        if (outTax) outTax.textContent = '-' + formatCurrency(tax);
+        if (outNet) outNet.textContent = formatCurrency(net);
+      }
+
+      [salePriceEl, feeRateEl, taxReserveEl, fixedFeeEl].forEach((el) => {
+        if (el) {
+          el.addEventListener('input', recalculate);
+        }
+      });
+
+      // Initialize App
+      const yearNow = document.getElementById('yearNow');
+      if (yearNow) {
+        yearNow.textContent = String(new Date().getFullYear());
+      }
+
+      renderChecklist();
+      updateScore();
+      recalculate();
+
+      const savedTab = safeGet(STORAGE_TAB_KEY);
+      if (savedTab && tabPanels.some((p) => p.dataset.panel === savedTab)) {
+        switchTab(savedTab);
+      } else {
+        switchTab('overview');
+      }
+    })();
+  </script>
+</body>
+</html>
